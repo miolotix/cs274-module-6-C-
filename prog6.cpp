@@ -59,13 +59,19 @@ protected:
 	bool has_steering;
 
 public:
-	SoapBoxCar(int in_VIN, bool has_brakes, bool has_steering, bool state_on) : Car(in_VIN) {}
+	SoapBoxCar(int in_VIN, bool in_brakes, bool in_steering, bool state_in) : Car(in_VIN) {
+        has_brakes = in_brakes;
+        has_steering = in_steering;
+        state_on = state_in;
+    }
+
 		void printDetails(void)
 		{
+            cout << "SoapBoxCar" << endl;
 			cout << "--VIN: " << VIN << endl;
 			cout << "--State: " << (state_on == true ? "ON" : "OFF") << endl;
-			cout << "--Has Brakes: " << has_brakes << endl;
-			cout << "--Has Steering: " << has_steering << endl;
+			cout << "--Has Brakes: " << (has_brakes == true ? "TRUE" : "FALSE") << endl;
+			cout << "--Has Steering: " << (has_steering == true ? "TRUE" : "FALSE") << endl;
 		}
 
 };
